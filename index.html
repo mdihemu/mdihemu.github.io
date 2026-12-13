@@ -55,6 +55,19 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  /* ═══════════ SCROLL PROGRESS INDICATOR ═══════════ */
+  .scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), #F29B6B);
+    z-index: 300;
+    pointer-events: none;
+    transition: width .08s linear;
+  }
+
   /* ═══════════ NAVIGATION ═══════════ */
   nav {
     position: sticky;
@@ -93,20 +106,45 @@
 
   .nav-links {
     display: flex;
-    gap: 1.75rem;
+    gap: 1.5rem;
     list-style: none;
   }
 
   .nav-links a {
-    font-size: 14px;
+    font-size: 13.5px;
     color: var(--teal-mid);
     text-decoration: none;
     font-weight: 500;
-    letter-spacing: .03em;
+    letter-spacing: .02em;
+    padding: 4px 0;
+    position: relative;
     transition: color .15s;
   }
 
-  .nav-links a:hover { color: var(--accent); }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    background: var(--accent);
+    border-radius: 2px;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform .2s ease;
+  }
+
+  .nav-links a:hover,
+  .nav-links a.active {
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  .nav-links a.active::after,
+  .nav-links a:hover::after {
+    transform: scaleX(1);
+  }
 
   .nav-toggle {
     display: none;
@@ -319,7 +357,10 @@
     align-items: start;
   }
 
-  section { margin-bottom: 3rem; }
+  section {
+    margin-bottom: 3rem;
+    scroll-margin-top: 72px;
+  }
 
   /* ═══════════ SECTION LABELS ═══════════ */
   .section-label {
@@ -537,6 +578,24 @@
     border-color: var(--sky);
   }
 
+  .course-tag {
+    width: 100%;
+    line-height: 1.45;
+  }
+
+  .course-code {
+    color: var(--teal-mid);
+    font-weight: 700;
+  }
+
+  .course-semester {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+  }
+
   /* ═══════════ ADMIN TABLE ═══════════ */
   .admin-item {
     display: flex;
@@ -691,7 +750,7 @@
     max-width: 1120px;
     margin: 0 auto 3.5rem;
     padding: 0 2rem;
-    scroll-margin-top: 80px;
+    scroll-margin-top: 72px;
   }
 
   .photo-slider {
@@ -725,6 +784,7 @@
     overflow: hidden;
     border-radius: 12px;
     box-shadow: var(--shadow-sm);
+    cursor: zoom-in;
   }
 
   .photo-slide img {
@@ -735,6 +795,11 @@
     object-fit: contain;
     background: var(--navy);
     border-radius: 12px 12px 0 0;
+    transition: transform .25s ease;
+  }
+
+  .photo-slide:hover img {
+    transform: scale(1.02);
   }
 
   .photo-caption {
@@ -840,6 +905,136 @@
     opacity: 1;
   }
 
+  /* ═══════════ GALLERY LIGHTBOX MODAL ═══════════ */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 400;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    background: rgba(8, 22, 34, 0.88);
+    backdrop-filter: blur(8px);
+  }
+
+  .lightbox.open {
+    display: flex;
+  }
+
+  .lightbox-dialog {
+    position: relative;
+    width: 100%;
+    max-width: 920px;
+    background: var(--navy);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 14px;
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
+    overflow: hidden;
+    color: #FFFFFF;
+  }
+
+  .lightbox-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 0.85rem 1.25rem;
+    background: rgba(0, 0, 0, 0.25);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .lightbox-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .lightbox-close {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background .18s, border-color .18s, transform .18s;
+  }
+
+  .lightbox-close:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: rotate(90deg);
+  }
+
+  .lightbox-stage {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0B1D1C;
+    padding: 1rem 3.5rem;
+    min-height: 280px;
+    max-height: 70vh;
+  }
+
+  .lightbox-stage img {
+    max-width: 100%;
+    max-height: 64vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .lightbox-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    background: rgba(24, 60, 58, 0.85);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background .18s, border-color .18s, transform .18s;
+  }
+
+  .lightbox-nav:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-50%) scale(1.06);
+  }
+
+  .lightbox-nav.prev { left: 12px; }
+  .lightbox-nav.next { right: 12px; }
+
+  .lightbox-caption {
+    padding: 1rem 1.35rem 1.2rem;
+    background: rgba(255, 255, 255, 0.04);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .lightbox-caption strong {
+    display: block;
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 400;
+    color: #FFFFFF;
+    margin-bottom: 4px;
+  }
+
   /* Tablet: show 2 photos */
   @media (max-width: 900px) {
     .photo-slide {
@@ -887,8 +1082,17 @@
     .photo-slider-footer {
       align-items: flex-start;
     }
+
+    .lightbox-stage {
+      padding: 0.75rem 2.75rem;
+    }
+
+    .lightbox-nav {
+      width: 34px;
+      height: 34px;
+    }
   }
-  
+
   /* ═══════════ CONTACT SECTION ═══════════ */
   #contact {
     background: linear-gradient(135deg, var(--navy) 0%, #0F3D5F 60%, var(--teal) 100%);
@@ -896,6 +1100,7 @@
     margin-bottom: 0;
     position: relative;
     overflow: hidden;
+    scroll-margin-top: 54px;
   }
 
   #contact::before {
@@ -915,11 +1120,42 @@
     z-index: 1;
   }
 
+  .contact-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 8px;
+  }
+
   .contact-heading {
     font-family: 'DM Serif Display', serif;
     font-size: 2rem;
     color: #FFFFFF;
-    margin-bottom: 8px;
+    margin-bottom: 0;
+  }
+
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #D8F7EC;
+    background: rgba(30, 125, 91, 0.28);
+    border: 1px solid rgba(110, 231, 183, 0.35);
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34D399;
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.22);
+    flex-shrink: 0;
   }
 
   .contact-sub {
@@ -966,14 +1202,14 @@
     letter-spacing: .12em;
     text-transform: uppercase;
     color: rgba(255,255,255,.45);
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
 
   .contact-card-value {
     font-size: 13.5px;
     color: #FFFFFF;
     font-weight: 500;
-    line-height: 1.5;
+    line-height: 1.6;
   }
 
   .contact-card-value a {
@@ -983,6 +1219,47 @@
 
   .contact-card-value a:hover {
     color: var(--accent);
+  }
+
+  .email-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 0;
+  }
+
+  .email-row + .email-row {
+    margin-top: 4px;
+  }
+
+  .copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.88);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background .15s, border-color .15s, color .15s;
+  }
+
+  .copy-btn:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #FFFFFF;
+  }
+
+  .copy-btn.copied {
+    background: #1E7D5B;
+    border-color: #34D399;
+    color: #FFFFFF;
   }
 
   .social-row {
@@ -1049,6 +1326,7 @@
     }
     .nav-links.open { display: flex; }
     .nav-links a { padding: .65rem 2rem; }
+    .nav-links a::after { display: none; }
     .nav-toggle { display: block; }
     .cert-grid { grid-template-columns: 1fr; }
     .contact-grid { grid-template-columns: 1fr; }
@@ -1084,20 +1362,24 @@
 </head>
 <body>
 
+<!-- SCROLL PROGRESS BAR -->
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
 <!-- NAV -->
-<nav>
+<nav aria-label="Primary navigation">
   <div class="nav-inner">
     <a href="#" class="nav-brand">Imran Emu</a>
     <ul class="nav-links" id="nav-links">
       <li><a href="#profile">Profile</a></li>
       <li><a href="#education">Education</a></li>
       <li><a href="#appointment">Experience</a></li>
+      <li><a href="#research-experience">Research</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#competitive">Competitive</a></li>
       <li><a href="#gallery">Gallery</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
       <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
         <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
       </svg>
@@ -1173,7 +1455,9 @@
     <section id="profile">
       <p class="section-label"><span class="section-label-text">Academic Profile</span></p>
       <p class="profile-text">
-        Motivated Computer Science educator and researcher with experience in undergraduate teaching, software development, academic coordination, and student mentoring. Currently serving as a Lecturer in the Department of Computer Science and Engineering at Bangladesh Army International University of Science and Technology. My current research focus is in computer vision, with particular interest in person re-identification, video understanding, violence detection, machine learning, and deep learning. I am passionate about delivering quality education, guiding students in programming and research, and contributing to technology-driven problem solving through impactful computer vision research.
+        Computer Science educator and AI/ML researcher with expertise in deep learning, computer vision, natural language processing, and applied machine learning. Currently serving as a Lecturer in the Department of Computer Science and Engineering at Bangladesh Army International University of Science and Technology, where he teaches core undergraduate courses and mentors students in programming, software engineering, and technical projects. He is pursuing an MSc in Computer Science and Engineering at Bangladesh University of Professionals and is preparing for doctoral studies.
+        <br><br>
+        His research includes real-time CCTV violence detection using VideoMamba, YOLOv8, and DeepSORT, person-centric selective state-space modeling, low-resource Bangla NLP, and small-sample biomedical data prediction. His work has been published in a peer-reviewed Springer conference proceeding, with further manuscripts under review. He brings practical experience in Python, PyTorch, TensorFlow, OpenCV, FastAPI, database systems, academic coordination, and accreditation activities, alongside a strong record of academic achievement and competitive programming.
       </p>
     </section>
 
@@ -1191,8 +1475,14 @@
           <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
           Mirpur Cantonment, Dhaka
         </div>
+        <div>
+          <span class="badge badge-gray">CGPA: 3.73/4.00</span>
+        </div>
         <p style="font-size:13px; color:var(--muted); margin-top:4px; font-style:italic; line-height:1.6; padding-left:12px; border-left:3px solid var(--accent);">
           Thesis: Real-Time Violence Detection in CCTV Surveillance Using VideoMamba
+        </p>
+        <p style="font-size:12.5px; color:var(--muted); margin-top:6px;">
+          Supervisor: Dr. Mahmudul Hasan, Associate Professor and Dean, Department of CSE, Comilla University
         </p>
       </div>
 
@@ -1207,6 +1497,8 @@
           Cumilla, Bangladesh
         </div>
         <div>
+          <span class="achieve-tag">🎓 CGPA: 3.82/4.00</span>
+          <span class="achieve-tag">🥇 2nd out of 60 students</span>
           <span class="achieve-tag">🏆 VC's List × 3</span>
           <span class="achieve-tag">🎖 Dean's List × 4</span>
         </div>
@@ -1269,6 +1561,50 @@
 
     </section>
 
+    <!-- RESEARCH EXPERIENCE -->
+    <section id="research-experience">
+      <p class="section-label"><span class="section-label-text">Research Experience</span></p>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">MSc Thesis Researcher</div>
+          <span class="card-date">2025 – 2026</span>
+        </div>
+        <div class="card-subtitle">Bangladesh University of Professionals (BUP)</div>
+        <div class="card-location">
+          <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+          Dhaka, Bangladesh
+        </div>
+        <p style="font-size:13px; color:var(--muted); margin-top:4px; font-style:italic; line-height:1.6; padding-left:12px; border-left:3px solid var(--accent);">
+          Thesis: Real-Time Violence Detection in CCTV Surveillance Using VideoMamba
+        </p>
+        <ul>
+          <li>Developed a real-time violence detection framework combining a Kinetics-400-initialized VideoMamba backbone with YOLOv8 person detection and DeepSORT multi-object tracking.</li>
+          <li>Fine-tuned and evaluated the model using RWF-2000 and a private 536-clip CCTV dataset collected under realistic surveillance conditions.</li>
+          <li>Used cosine annealing, label smoothing, MixUp, and spatial, photometric, temporal, and spatiotemporal-erasing augmentations to improve robustness.</li>
+          <li>Achieved approximately 65 ms inference latency per 16-frame window and 15–16 FPS on an NVIDIA RTX 5060 Ti, with 0.7018 AUC-ROC, approximately 0.73 F1-score, and 0.6456 Average Precision on validation data.</li>
+          <li>Built a FastAPI deployment prototype for video upload, live streaming, and timeline-based post-incident review, and extended the framework toward PersonMamba.</li>
+        </ul>
+        <div style="margin-top:12px; display:flex; gap:7px; flex-wrap:wrap;">
+          <span class="badge badge-amber">VideoMamba</span>
+          <span class="badge badge-gray">YOLOv8</span>
+          <span class="badge badge-gray">DeepSORT</span>
+          <span class="badge badge-gray">FastAPI</span>
+          <span class="badge badge-gray">PyTorch</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Student Supervision and Mentoring</div>
+        </div>
+        <ul>
+          <li>Supervised 14 undergraduate student groups/projects in Computer Vision, NLP, AI/ML applications, and related technical areas.</li>
+          <li>Guided students through problem formulation, implementation, model evaluation, debugging, software engineering workflows, and technical documentation.</li>
+        </ul>
+      </div>
+    </section>
+
     <!-- PUBLICATIONS -->
     <section id="publications">
       <p class="section-label"><span class="section-label-text">Publications</span></p>
@@ -1281,6 +1617,20 @@
           <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           DOI: 10.1007/978-3-032-11352-8_3
         </a>
+      </div>
+
+      <p class="section-label" style="font-size:12px; margin-top:1.5rem;"><span class="section-label-text">Manuscripts Under Review</span></p>
+
+      <div class="pub-card" style="border-left-color: var(--teal-mid);">
+        <div class="pub-title">PersonMamba: A Person-Centric Multi-Scale Selective State Space Framework for Real-Time Capable Violence Detection in CCTV Surveillance</div>
+        <div class="pub-authors">Md. Imran Hossain Emu, Md. Rashedin Khan Srejon, Jannatul Bakia, Puspita Banik, Sunjana Alam Purba, Golam Moktader Nayeem and Mahmudul Hasan</div>
+        <span class="badge badge-amber">Under Review</span>
+      </div>
+
+      <div class="pub-card" style="border-left-color: var(--teal-mid);">
+        <div class="pub-title">A Decision Framework for Small-N, High-P Health Data Prediction: A Case Study of Vitamin D Prediction in Bangladesh</div>
+        <div class="pub-authors">Golam Moktader Nayeem, Hritwik Bhowmik and <strong>Md. Imran Hossain Emu</strong></div>
+        <span class="badge badge-amber">Under Review</span>
       </div>
     </section>
 
@@ -1485,6 +1835,9 @@
         <div class="skill-tags">
           <span class="skill-tag">Laravel</span>
           <span class="skill-tag">.NET</span>
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">FastAPI</span>
         </div>
       </div>
 
@@ -1505,6 +1858,7 @@
           <span class="skill-tag">Android Studio</span>
           <span class="skill-tag">VS Code</span>
           <span class="skill-tag">Sage 300 ERP</span>
+          <span class="skill-tag">OpenCV</span>
         </div>
       </div>
 
@@ -1516,6 +1870,9 @@
           <span class="skill-tag">SDLC</span>
           <span class="skill-tag">OBE</span>
           <span class="skill-tag">Accreditation</span>
+          <span class="skill-tag">Deep Learning</span>
+          <span class="skill-tag">Computer Vision</span>
+          <span class="skill-tag">NLP</span>
         </div>
       </div>
     </div>
@@ -1527,44 +1884,34 @@
       <div style="margin-bottom: 1rem;">
         <div style="font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-mid); margin-bottom:8px; padding-bottom:5px; border-bottom:1px solid var(--border);">Dept. of CSE</div>
         <div class="teach-wrap">
-          <span class="teach-tag">Structured Programming Language</span>
-          <span class="teach-tag">Data Structures</span>
-          <span class="teach-tag">Computer Algorithms &amp; Complexity</span>
-          <span class="teach-tag">Artificial Intelligence</span>
-          <span class="teach-tag">Numerical Analysis</span>
-          <span class="teach-tag">Computer Interfacing</span>
-          <span class="teach-tag">Engineering Ethics and Management</span>
-          <span class="teach-tag">Software Development for Web Apps Sessional</span>
-          <span class="teach-tag">Operating System</span>
+          <span class="teach-tag course-tag"><span class="course-code">CSE-121</span> — Structured Programming Language<span class="course-semester">Fall 2022, Fall 2024, Spring 2025, Spring 2026, Fall 2026</span></span>
+          <span class="teach-tag course-tag"><span class="course-code">CSE-122</span> — Structured Programming Language Sessional<span class="course-semester">Fall 2022, Fall 2024, Spring 2025, Fall 2025, Spring 2026, Fall 2026</span></span>
+          <span class="teach-tag course-tag"><span class="course-code">CSE-211</span> — Data Structures<span class="course-semester">Fall 2023</span></span>
+          <span class="teach-tag course-tag"><span class="course-code">CSE-212</span> — Data Structures Sessional<span class="course-semester">Fall 2022, Spring 2023, Fall 2023</span></span>
+          <span class="teach-tag course-tag"><span class="course-code">CSE-215</span> — Numerical Methods<span class="course-semester">Fall 2022</span></span>
+          <span class="teach-tag course-tag"><span class="course-code">CSE-216</span> — Numerical Methods Sessional<span class="course-semester">Fall 2022, Spring 2023, Spring 2024</span></span>
+          <span class="teach-tag course-tag"><span class="course-code">CSE-221</span> — Computer Algorithms &amp; Complexity<span class="course-semester">Spring 2024, Fall 2024, Spring 2025, Fall 2025</span></span>
+          <span class="teach-tag course-tag"><span class="course-code">CSE-222</span> — Computer Algorithms &amp; Complexity Sessional<span class="course-semester">Spring 2023, Spring 2024, Fall 2024, Spring 2025, Fall 2025</span></span>
+          <span class="teach-tag course-tag"><span class="course-code">CSE-403</span> — Artificial Intelligence<span class="course-semester">Fall 2023</span></span>
+          <span class="teach-tag course-tag"><span class="course-code">CSE-404</span> — Artificial Intelligence Sessional<span class="course-semester">Spring 2023, Fall 2023</span></span>
+          <span class="teach-tag course-tag">Operating System Lab<span class="course-semester">Spring 2023</span></span>
+          <span class="teach-tag course-tag">Computer Interfacing<span class="course-semester">Spring 2023</span></span>
+          <span class="teach-tag course-tag">Digital System Design Lab<span class="course-semester">Fall 2022, Spring 2024</span></span>
+          <span class="teach-tag course-tag"><span class="course-code">CSE-417</span> — Engineering Ethics and Management<span class="course-semester">Fall 2023, Spring 2024</span></span>
         </div>
       </div>
 
       <div style="margin-bottom: 1rem;">
         <div style="font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-mid); margin-bottom:8px; padding-bottom:5px; border-bottom:1px solid var(--border);">Dept. of English</div>
         <div class="teach-wrap">
-          <span class="teach-tag">Computer Sessional</span>
-        </div>
-      </div>
-
-      <div style="margin-bottom: 1rem;">
-        <div style="font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-mid); margin-bottom:8px; padding-bottom:5px; border-bottom:1px solid var(--border);">Dept. of EEE</div>
-        <div class="teach-wrap">
-          <span class="teach-tag">Computer Programming </span>
-        </div>
-      </div>
-
-      <div style="margin-bottom: 1rem;">
-        <div style="font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-mid); margin-bottom:8px; padding-bottom:5px; border-bottom:1px solid var(--border);">Dept. of Civil Engineering</div>
-        <div class="teach-wrap">
-          <span class="teach-tag">Numerical Methods &amp; Computer Programming</span>
-          
+          <span class="teach-tag course-tag"><span class="course-code">GED-115</span> — Computer Sessional<span class="course-semester">Spring 2023, Fall 2023, Fall 2024, Spring 2025, Fall 2025, Spring 2026, Fall 2026</span></span>
         </div>
       </div>
 
       <div>
         <div style="font-size:11px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--teal-mid); margin-bottom:8px; padding-bottom:5px; border-bottom:1px solid var(--border);">Dept. of Law</div>
         <div class="teach-wrap">
-          <span class="teach-tag">Computer &amp; Its Application</span>
+          <span class="teach-tag course-tag"><span class="course-code">GED-1203</span> — Computer &amp; Its Application<span class="course-semester">Fall 2022, Fall 2023</span></span>
         </div>
       </div>
     </div>
@@ -1586,7 +1933,15 @@
       </div>
       <div class="interest-item">
         <span class="interest-dot" style="background:#8B5CF6;"></span>
-        Internet of Things
+        Spatiotemporal Video Understanding
+      </div>
+      <div class="interest-item">
+        <span class="interest-dot" style="background:#0F766E;"></span>
+        State-Space Models
+      </div>
+      <div class="interest-item">
+        <span class="interest-dot" style="background:#DC2626;"></span>
+        Small-N, High-P Health Data Modeling
       </div>
     </div>
 
@@ -1730,6 +2085,7 @@
 
   </aside>
 </main>
+
 <!-- PHOTO GALLERY -->
 <section id="gallery">
   <p class="section-label">
@@ -1746,10 +2102,10 @@
       <div class="photo-slider-track">
 
         <!-- PHOTO 1 -->
-        <figure class="photo-slide">
+        <figure class="photo-slide" role="button" tabindex="0" aria-label="View larger: Special Guest — Syntax Spark at CMHS.">
           <img
             src="Images/As a Special Guest at Syntax Spark.webp"
-            alt="Teaching students in the classroom"
+            alt="Special Guest at Syntax Spark at CMHS"
           >
           <figcaption class="photo-caption">
             <strong>Special Guest</strong>
@@ -1758,10 +2114,10 @@
         </figure>
 
         <!-- PHOTO 2 -->
-        <figure class="photo-slide">
+        <figure class="photo-slide" role="button" tabindex="0" aria-label="View larger: EDGE Bangladesh — Certificate Giving Ceremony of BAIUST Section.">
           <img
             src="Images/Certificate Giving Ceremony of EDGE at BAIUST Section.webp"
-            alt="Participating in an academic event"
+            alt="Certificate Giving Ceremony of EDGE at BAIUST Section"
             loading="lazy"
           >
           <figcaption class="photo-caption">
@@ -1771,10 +2127,10 @@
         </figure>
 
         <!-- PHOTO 3 -->
-        <figure class="photo-slide">
+        <figure class="photo-slide" role="button" tabindex="0" aria-label="View larger: MIST — For BAETE Accreditation.">
           <img
             src="Images/MIST Visit for BAETE Accreditation.webp"
-            alt="Mentoring university students"
+            alt="MIST Visit for BAETE Accreditation"
             loading="lazy"
           >
           <figcaption class="photo-caption">
@@ -1783,24 +2139,24 @@
           </figcaption>
         </figure>
 
-        <!-- PHOTO 4: Replace the image path, title and caption -->
-        <figure class="photo-slide">
+        <!-- PHOTO 4 -->
+        <figure class="photo-slide" role="button" tabindex="0" aria-label="View larger: MIST — With Honourable Dean Sir and Head Sir at MIST.">
           <img
             src="Images/With Honoruable Dean and Head at MIST.webp"
-            alt="Academic activity"
+            alt="With Honourable Dean and Head at MIST"
             loading="lazy"
           >
           <figcaption class="photo-caption">
             <strong>MIST</strong>
-            With Honoruable Dean Sir and Head Sir at MIST.
+            With Honourable Dean Sir and Head Sir at MIST.
           </figcaption>
         </figure>
 
-        <!-- PHOTO 5: Replace the image path, title and caption -->
-        <figure class="photo-slide">
+        <!-- PHOTO 5 -->
+        <figure class="photo-slide" role="button" tabindex="0" aria-label="View larger: Premier University — For BAC Accreditation.">
           <img
             src="Images/Premier University visit for BAC Accreditation.webp"
-            alt="University activity"
+            alt="Premier University visit for BAC Accreditation"
             loading="lazy"
           >
           <figcaption class="photo-caption">
@@ -1809,28 +2165,28 @@
           </figcaption>
         </figure>
 
-        <!-- PHOTO 6: Replace the image path, title and caption -->
-        <figure class="photo-slide">
+        <!-- PHOTO 6 -->
+        <figure class="photo-slide" role="button" tabindex="0" aria-label="View larger: At BAIUST — With Mighty MAK & GMN Sir.">
           <img
             src="Images/With Mighty MAK & GMN Sir.webp"
-            alt="University activity"
+            alt="At BAIUST with Mighty MAK and GMN Sir"
             loading="lazy"
           >
           <figcaption class="photo-caption">
             <strong>At BAIUST</strong>
-            With Mighty MAK & GMN Sir.
+            With Mighty MAK &amp; GMN Sir.
           </figcaption>
         </figure>
 
-        <!-- PHOTO 6: Replace the image path, title and caption -->
-        <figure class="photo-slide">
+        <!-- PHOTO 7 -->
+        <figure class="photo-slide" role="button" tabindex="0" aria-label="View larger: At Hotel Saimon — Cox's Bazar Tour.">
           <img
             src="Images/Cox's Bazar Tour.webp"
-            alt="University activity"
+            alt="At Hotel Saimon during Cox's Bazar Tour"
             loading="lazy"
           >
           <figcaption class="photo-caption">
-            <strong>At Hotal Saimon</strong>
+            <strong>At Hotel Saimon</strong>
             Cox's Bazar Tour.
           </figcaption>
         </figure>
@@ -1866,13 +2222,55 @@
     </div>
   </div>
 </section>
+
+<!-- GALLERY LIGHTBOX MODAL -->
+<div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+  <div class="lightbox-dialog">
+    <div class="lightbox-topbar">
+      <span class="lightbox-counter" id="lightbox-counter">1 / 7</span>
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo viewer">
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox-stage">
+      <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous photo in viewer">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+        </svg>
+      </button>
+
+      <img id="lightbox-img" src="" alt="">
+
+      <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next photo in viewer">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="lightbox-caption">
+      <strong id="lightbox-title"></strong>
+      <p id="lightbox-desc"></p>
+    </div>
+  </div>
+</div>
+
 <!-- CONTACT SECTION -->
 <section id="contact">
   <div class="contact-inner">
     <div class="section-label" style="border-bottom:none;">
       <span class="section-label-text" style="color:rgba(255,255,255,.45);">Get in Touch</span>
     </div>
-    <h2 class="contact-heading">Contact Information</h2>
+    <div class="contact-header-row">
+      <h2 class="contact-heading">Contact Information</h2>
+      <span class="status-pill" aria-label="Availability status: Open to Inquiries">
+        <span class="status-dot" aria-hidden="true"></span>
+        Open to Inquiries · Research &amp; Academic Collaboration
+      </span>
+    </div>
     <p class="contact-sub">Feel free to reach out for academic collaboration, research inquiries, or student mentoring.</p>
 
     <div class="contact-grid">
@@ -1882,8 +2280,14 @@
         </div>
         <div class="contact-card-label">Email</div>
         <div class="contact-card-value">
-          <a href="mailto:mdihemu@gmail.com">mdihemu@gmail.com</a><br>
-          <a href="mailto:imran.cse@baiust.ac.bd">imran.cse@baiust.ac.bd</a>
+          <div class="email-row">
+            <a href="mailto:mdihemu@gmail.com">mdihemu@gmail.com</a>
+            <button type="button" class="copy-btn" data-copy="mdihemu@gmail.com" aria-label="Copy mdihemu@gmail.com">Copy</button>
+          </div>
+          <div class="email-row">
+            <a href="mailto:imran.cse@baiust.ac.bd">imran.cse@baiust.ac.bd</a>
+            <button type="button" class="copy-btn" data-copy="imran.cse@baiust.ac.bd" aria-label="Copy imran.cse@baiust.ac.bd">Copy</button>
+          </div>
         </div>
       </div>
 
@@ -1946,20 +2350,78 @@
 </footer>
 
 <script>
+  /* ═══════════ MOBILE NAV & SMOOTH SCROLL ═══════════ */
   const toggle = document.getElementById('nav-toggle');
   const links  = document.getElementById('nav-links');
-  toggle.addEventListener('click', () => links.classList.toggle('open'));
+  const navAnchors = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  const progressBar = document.getElementById('scroll-progress');
+
+  toggle.addEventListener('click', () => {
+    const isOpen = links.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', String(isOpen));
+  });
 
   document.querySelectorAll('a[href^="#"]').forEach(a => {
     a.addEventListener('click', e => {
-      const target = document.querySelector(a.getAttribute('href'));
+      const href = a.getAttribute('href');
+      if (href === '#') return;
+      const target = document.querySelector(href);
       if (target) {
         e.preventDefault();
         links.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
         target.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     });
   });
+
+  /* ═══════════ SCROLL PROGRESS & ACTIVE NAV LINK ═══════════ */
+  const trackedSections = navAnchors
+    .map(anchor => ({
+      id: anchor.getAttribute('href').slice(1),
+      anchor,
+      el: document.getElementById(anchor.getAttribute('href').slice(1))
+    }))
+    .filter(item => item.el);
+
+  function updateScrollState() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+
+    if (progressBar) {
+      progressBar.style.width = `${pct}%`;
+    }
+
+    const triggerOffset = 120;
+    let activeId = trackedSections[0]?.id || '';
+
+    if (window.innerHeight + scrollTop >= document.documentElement.scrollHeight - 24) {
+      activeId = trackedSections[trackedSections.length - 1]?.id || activeId;
+    } else {
+      for (const item of trackedSections) {
+        const rect = item.el.getBoundingClientRect();
+        if (rect.top <= triggerOffset) {
+          activeId = item.id;
+        }
+      }
+    }
+
+    trackedSections.forEach(item => {
+      const isCurrent = item.id === activeId;
+      item.anchor.classList.toggle('active', isCurrent);
+      if (isCurrent) {
+        item.anchor.setAttribute('aria-current', 'page');
+      } else {
+        item.anchor.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateScrollState, { passive: true });
+  window.addEventListener('resize', updateScrollState, { passive: true });
+  updateScrollState();
+
   /* ═══════════ THREE-PHOTO AUTOMATIC SLIDER ═══════════ */
   const photoSlider = document.getElementById('portfolio-photo-slider');
 
@@ -1978,8 +2440,6 @@
     let touchStartX = 0;
     let isLoopResetting = false;
 
-    // Change 4500 to control the automatic sliding speed.
-    // 4500 milliseconds = 4.5 seconds.
     const sliderDelay = 4500;
 
     function getVisiblePhotoCount() {
@@ -2000,6 +2460,7 @@
       originalPhotoSlides.slice(0, visiblePhotos).forEach(slide => {
         const clone = slide.cloneNode(true);
         clone.classList.add('photo-slide-clone');
+        clone.setAttribute('tabindex', '-1');
         sliderTrack.appendChild(clone);
       });
 
@@ -2127,6 +2588,8 @@
     photoSlider.addEventListener('mouseleave', startAutomaticSlider);
 
     photoSlider.addEventListener('keydown', event => {
+      if (document.getElementById('gallery-lightbox')?.classList.contains('open')) return;
+
       if (event.key === 'ArrowRight') {
         showNextPhotos();
         restartAutomaticSlider();
@@ -2136,7 +2599,6 @@
         showPreviousPhotos();
         restartAutomaticSlider();
       }
-
     });
 
     photoSlider.addEventListener(
@@ -2171,20 +2633,176 @@
     });
 
     document.addEventListener('visibilitychange', () => {
-      document.hidden
-        ? stopAutomaticSlider()
-        : startAutomaticSlider();
+      if (document.hidden || document.getElementById('gallery-lightbox')?.classList.contains('open')) {
+        stopAutomaticSlider();
+      } else {
+        startAutomaticSlider();
+      }
     });
 
-    // Wait until the layout and image dimensions are available.
     window.addEventListener('load', rebuildSlider);
 
     calculateSlider();
     createDots();
     showPhotos(0);
     startAutomaticSlider();
+
+    /* ═══════════ LIGHTBOX MODAL FOR PHOTO GALLERY ═══════════ */
+    const lightbox = document.getElementById('gallery-lightbox');
+    const lightboxImg = document.getElementById('lightbox-img');
+    const lightboxTitle = document.getElementById('lightbox-title');
+    const lightboxDesc = document.getElementById('lightbox-desc');
+    const lightboxCounter = document.getElementById('lightbox-counter');
+    const lightboxClose = document.getElementById('lightbox-close');
+    const lightboxPrev = document.getElementById('lightbox-prev');
+    const lightboxNext = document.getElementById('lightbox-next');
+
+    const galleryData = originalPhotoSlides.map(slide => {
+      const img = slide.querySelector('img');
+      const strong = slide.querySelector('.photo-caption strong');
+      const caption = slide.querySelector('.photo-caption');
+      const titleText = strong ? strong.textContent.trim() : '';
+      const fullCaption = caption ? caption.textContent.trim() : '';
+      const descText = titleText && fullCaption.startsWith(titleText)
+        ? fullCaption.slice(titleText.length).trim()
+        : fullCaption;
+
+      return {
+        src: img ? img.getAttribute('src') : '',
+        alt: img ? img.getAttribute('alt') : titleText,
+        title: titleText,
+        desc: descText
+      };
+    });
+
+    let activeLightboxIndex = 0;
+    let lastFocusedSlide = null;
+
+    function renderLightboxSlide(index) {
+      const total = galleryData.length;
+      if (!total) return;
+      activeLightboxIndex = ((index % total) + total) % total;
+      const item = galleryData[activeLightboxIndex];
+
+      lightboxImg.src = item.src;
+      lightboxImg.alt = item.alt;
+      lightboxTitle.textContent = item.title;
+      lightboxDesc.textContent = item.desc;
+      lightboxCounter.textContent = `${activeLightboxIndex + 1} / ${total}`;
+    }
+
+    function openLightbox(index, triggerEl) {
+      lastFocusedSlide = triggerEl || null;
+      stopAutomaticSlider();
+      renderLightboxSlide(index);
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+      lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      lightbox.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+      startAutomaticSlider();
+      if (lastFocusedSlide && typeof lastFocusedSlide.focus === 'function') {
+        lastFocusedSlide.focus();
+      }
+    }
+
+    sliderTrack.addEventListener('click', event => {
+      const slide = event.target.closest('.photo-slide');
+      if (!slide) return;
+      const allSlides = Array.from(sliderTrack.querySelectorAll('.photo-slide'));
+      const clickedIndex = allSlides.indexOf(slide) % galleryData.length;
+      if (clickedIndex >= 0) {
+        openLightbox(clickedIndex, slide);
+      }
+    });
+
+    sliderTrack.addEventListener('keydown', event => {
+      if (event.key !== 'Enter' && event.key !== ' ') return;
+      const slide = event.target.closest('.photo-slide');
+      if (!slide) return;
+      event.preventDefault();
+      const allSlides = Array.from(sliderTrack.querySelectorAll('.photo-slide'));
+      const index = allSlides.indexOf(slide) % galleryData.length;
+      if (index >= 0) {
+        openLightbox(index, slide);
+      }
+    });
+
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightboxPrev.addEventListener('click', () => renderLightboxSlide(activeLightboxIndex - 1));
+    lightboxNext.addEventListener('click', () => renderLightboxSlide(activeLightboxIndex + 1));
+
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) {
+        closeLightbox();
+      }
+    });
+
+    document.addEventListener('keydown', event => {
+      if (!lightbox.classList.contains('open')) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeLightbox();
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        renderLightboxSlide(activeLightboxIndex - 1);
+      } else if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        renderLightboxSlide(activeLightboxIndex + 1);
+      }
+    });
   }
 
+  /* ═══════════ COPY EMAIL BUTTONS ═══════════ */
+  document.querySelectorAll('.copy-btn[data-copy]').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const value = btn.getAttribute('data-copy');
+      if (!value) return;
+
+      const originalText = btn.textContent;
+      let copied = false;
+
+      if (navigator.clipboard && window.isSecureContext) {
+        try {
+          await navigator.clipboard.writeText(value);
+          copied = true;
+        } catch (_) {
+          copied = false;
+        }
+      }
+
+      if (!copied) {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = value;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'fixed';
+        tempInput.style.opacity = '0';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          copied = document.execCommand('copy');
+        } catch (_) {
+          copied = false;
+        }
+        document.body.removeChild(tempInput);
+      }
+
+      if (copied) {
+        btn.textContent = 'Copied!';
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(() => {
+          btn.textContent = originalText;
+          btn.classList.remove('copied');
+        }, 1800);
+      }
+    });
+  });
 </script>
 </body>
 </html>
