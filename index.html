@@ -1306,6 +1306,224 @@
 
   footer a { color: var(--accent); text-decoration: none; }
 
+  /* ═══════════ FLOATING WISHLIST BUTTON & MODAL ═══════════ */
+  .wishlist-fab {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 350;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 18px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: var(--navy);
+    color: #FFFFFF;
+    font-family: 'DM Sans', system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: .01em;
+    cursor: pointer;
+    box-shadow: var(--shadow-lg);
+    transition: transform .18s ease, background .18s ease, box-shadow .18s ease;
+  }
+
+  .wishlist-fab:hover {
+    background: var(--teal);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 44px rgba(13, 43, 69, 0.22);
+  }
+
+  .wishlist-fab:active {
+    transform: translateY(0);
+  }
+
+  .wishlist-fab-icon {
+    width: 17px;
+    height: 17px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .wishlist-fab-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .wishlist-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 420;
+    display: none;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    background: rgba(8, 22, 34, 0.55);
+    backdrop-filter: blur(4px);
+  }
+
+  .wishlist-modal.open {
+    display: flex;
+  }
+
+  .wishlist-dialog {
+    width: 100%;
+    max-width: 440px;
+    max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+
+  .wishlist-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 1rem 1.25rem;
+    background: var(--navy);
+    color: #FFFFFF;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .wishlist-title {
+    font-family: 'DM Serif Display', Georgia, serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .wishlist-subtitle {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-top: 2px;
+  }
+
+  .wishlist-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background .18s, border-color .18s, transform .18s;
+  }
+
+  .wishlist-close:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    transform: rotate(90deg);
+  }
+
+  .wishlist-body {
+    padding: 1rem 1.25rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+  }
+
+  .wishlist-item {
+    background: var(--bg-2);
+    border: 1px solid var(--border);
+    border-radius: var(--rl);
+    padding: .85rem 1rem;
+    transition: border-color .15s ease, transform .15s ease;
+  }
+
+  .wishlist-item:hover {
+    border-color: var(--teal-mid);
+  }
+
+  .wishlist-item-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+  }
+
+  .wishlist-category {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--teal);
+  }
+
+  .wishlist-status {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  .wishlist-status.in-progress {
+    background: var(--sky-bg);
+    color: var(--sky);
+  }
+
+  .wishlist-status.fulfilled {
+    background: var(--emerald-bg);
+    color: var(--emerald);
+  }
+
+  .wishlist-item-title {
+    font-size: 15.5px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .wishlist-item-title a {
+    color: var(--navy);
+    text-decoration: none;
+    border-bottom: 1px dashed rgba(24, 60, 58, 0.35);
+  }
+
+  .wishlist-item-title a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  .wishlist-item-note {
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  .wishlist-empty {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+
   /* ═══════════ MOBILE ═══════════ */
   @media (max-width: 768px) {
     main { grid-template-columns: 1fr; }
@@ -1348,6 +1566,9 @@
     .stats-inner { padding: 0 1rem; }
     .stat-value { font-size: 1.4rem; }
     .stat-label { font-size: 9px; line-height: 1.35; }
+    .wishlist-fab { right: 16px; bottom: 16px; padding: 10px 14px; font-size: 13px; }
+    .wishlist-modal { padding: 0.75rem; align-items: flex-end; justify-content: center; }
+    .wishlist-dialog { max-width: 100%; max-height: 85vh; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -2349,6 +2570,39 @@
   <p>Md. Imran Hossain Emu &nbsp;·&nbsp; Cumilla-3500, Bangladesh</p>
 </footer>
 
+<!-- FLOATING WISHLIST BUTTON & MODAL -->
+<button
+  class="wishlist-fab"
+  id="wishlist-fab"
+  type="button"
+  aria-haspopup="dialog"
+  aria-controls="wishlist-modal"
+  aria-expanded="false"
+>
+  <svg class="wishlist-fab-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+  </svg>
+  <span>Wishlist</span>
+  <span class="wishlist-fab-count" id="wishlist-count">0</span>
+</button>
+
+<div class="wishlist-modal" id="wishlist-modal" role="dialog" aria-modal="true" aria-labelledby="wishlist-title" aria-hidden="true">
+  <div class="wishlist-dialog">
+    <div class="wishlist-header">
+      <div>
+        <h2 class="wishlist-title" id="wishlist-title">Wishlist</h2>
+        <p class="wishlist-subtitle" id="wishlist-subtitle">Things I want to explore, read, or build next</p>
+      </div>
+      <button class="wishlist-close" id="wishlist-close" type="button" aria-label="Close wishlist">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="wishlist-body" id="wishlist-list"></div>
+  </div>
+</div>
+
 <script>
   /* ═══════════ MOBILE NAV & SMOOTH SCROLL ═══════════ */
   const toggle = document.getElementById('nav-toggle');
@@ -2803,6 +3057,135 @@
       }
     });
   });
+
+  /* ═══════════ WISHLIST ═══════════ */
+  // Add or edit your wishlist items below.
+  // Fields:
+  // - title (required): Item name
+  // - category (optional): e.g. 'Book', 'Gear', 'Research', 'Course', 'Goal'
+  // - note (optional): Short description or reason
+  // - link (optional): URL to open when clicking the title
+  // - status (optional): 'planned' | 'in-progress' | 'fulfilled'
+  const WISHLIST_ITEMS = [
+    {
+      title: 'Dual Monitor Stand',
+      category: 'Gear',
+      note: 'For my home setup.',
+      status: 'planned'
+    },
+    {
+      title: 'Desk Wireless Charger',
+      category: 'Gear',
+      note: 'For my office setup.',
+      status: 'planned'
+    }
+  ];
+
+  const wishlistFab = document.getElementById('wishlist-fab');
+  const wishlistModal = document.getElementById('wishlist-modal');
+  const wishlistClose = document.getElementById('wishlist-close');
+  const wishlistList = document.getElementById('wishlist-list');
+  const wishlistCount = document.getElementById('wishlist-count');
+
+  const STATUS_LABELS = {
+    'planned': 'On the List',
+    'in-progress': 'In Progress',
+    'fulfilled': 'Fulfilled'
+  };
+
+  function renderWishlist() {
+    if (!wishlistList || !wishlistCount) return;
+
+    wishlistCount.textContent = String(WISHLIST_ITEMS.length);
+    wishlistList.innerHTML = '';
+
+    if (WISHLIST_ITEMS.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'wishlist-empty';
+      empty.textContent = 'No items in the wishlist yet.';
+      wishlistList.appendChild(empty);
+      return;
+    }
+
+    WISHLIST_ITEMS.forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'wishlist-item';
+
+      const statusKey = STATUS_LABELS[item.status] ? item.status : 'planned';
+      if (item.category || item.status) {
+        const meta = document.createElement('div');
+        meta.className = 'wishlist-item-meta';
+
+        const cat = document.createElement('span');
+        cat.className = 'wishlist-category';
+        cat.textContent = item.category || 'Item';
+        meta.appendChild(cat);
+
+        const status = document.createElement('span');
+        status.className = 'wishlist-status ' + statusKey;
+        status.textContent = STATUS_LABELS[statusKey];
+        meta.appendChild(status);
+
+        card.appendChild(meta);
+      }
+
+      const titleEl = document.createElement('div');
+      titleEl.className = 'wishlist-item-title';
+      if (item.link) {
+        const a = document.createElement('a');
+        a.href = item.link;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = item.title;
+        titleEl.appendChild(a);
+      } else {
+        titleEl.textContent = item.title;
+      }
+      card.appendChild(titleEl);
+
+      if (item.note) {
+        const noteEl = document.createElement('p');
+        noteEl.className = 'wishlist-item-note';
+        noteEl.textContent = item.note;
+        card.appendChild(noteEl);
+      }
+
+      wishlistList.appendChild(card);
+    });
+  }
+
+  function openWishlist() {
+    if (!wishlistModal || !wishlistFab) return;
+    wishlistModal.classList.add('open');
+    wishlistModal.setAttribute('aria-hidden', 'false');
+    wishlistFab.setAttribute('aria-expanded', 'true');
+    if (wishlistClose) wishlistClose.focus();
+  }
+
+  function closeWishlist() {
+    if (!wishlistModal || !wishlistFab) return;
+    wishlistModal.classList.remove('open');
+    wishlistModal.setAttribute('aria-hidden', 'true');
+    wishlistFab.setAttribute('aria-expanded', 'false');
+    wishlistFab.focus();
+  }
+
+  if (wishlistFab && wishlistModal && wishlistClose) {
+    renderWishlist();
+    wishlistFab.addEventListener('click', openWishlist);
+    wishlistClose.addEventListener('click', closeWishlist);
+    wishlistModal.addEventListener('click', event => {
+      if (event.target === wishlistModal) {
+        closeWishlist();
+      }
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && wishlistModal.classList.contains('open')) {
+        event.preventDefault();
+        closeWishlist();
+      }
+    });
+  }
 </script>
 </body>
 </html>
