@@ -1815,6 +1815,7 @@
     .stats-bar,
     #gallery,
     #contact,
+    footer,
     .footer-top-link {
       display: none !important;
     }
@@ -2065,12 +2066,5 @@
       box-shadow: none !important;
       border-color: #DCE7E3 !important;
       margin-bottom: 12pt !important;
-    }
-
-    footer {
-      background: #FFFFFF !important;
-      color: #536561 !important;
-      border-top: 1px solid #DCE7E3;
-      padding: 8pt 0 !important;
     }
   }
