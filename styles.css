@@ -1770,6 +1770,10 @@
   }
 
   /* ═══════════ PRINT / PDF EXPORT ═══════════ */
+  .print-contact-line {
+    display: none;
+  }
+
   @media print {
     @page {
       margin: 14mm 15mm;
@@ -1807,10 +1811,26 @@
     .course-filters,
     .hero-links,
     .wishlist-btn,
+    .project-gh-btn,
+    .stats-bar,
     #gallery,
     #contact,
     .footer-top-link {
       display: none !important;
+    }
+
+    .print-contact-line {
+      display: block !important;
+      margin-top: 6pt;
+      font-size: 9pt;
+      color: #4B5563 !important;
+    }
+
+    .print-contact-line a {
+      color: #1F4E4B !important;
+      text-decoration: underline !important;
+      text-decoration-thickness: 0.75pt !important;
+      text-underline-offset: 2pt !important;
     }
 
     body {
