@@ -1829,9 +1829,7 @@
 
     .print-contact-line a {
       color: #1F4E4B !important;
-      text-decoration: underline !important;
-      text-decoration-thickness: 0.75pt !important;
-      text-underline-offset: 2pt !important;
+      text-decoration: none !important;
     }
 
     body {
@@ -2039,13 +2037,6 @@
 
     a[href^="http"] {
       color: #245D59 !important;
-      text-decoration: underline !important;
-      text-decoration-thickness: 0.75pt !important;
-      text-underline-offset: 2pt !important;
-    }
-
-    .cert-item,
-    .profile-link {
       text-decoration: none !important;
     }
 
@@ -2054,12 +2045,6 @@
     .cert-item,
     .profile-link {
       color: #245D59 !important;
-    }
-
-    .profile-link-label {
-      text-decoration: underline !important;
-      text-decoration-thickness: 0.75pt !important;
-      text-underline-offset: 2pt !important;
     }
 
     .sidebar-card {
