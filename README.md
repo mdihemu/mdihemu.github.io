@@ -13,15 +13,20 @@ The site presents his academic profile, education, teaching and research interes
 - Selected software projects
 - Certificates and professional profiles
 - Responsive photo gallery
-- Floating wishlist modal with status tracking
+- Light/dark mode toggle with `localStorage` persistence
+- Department-filterable courses taught
+- Print-ready CV export (`Save CV`)
+- Floating Back-to-Top and Wishlist buttons with status modal
 - Contact details and external academic links
 
 ## Project Structure
 
 ```text
 .
-├── index.html              # Complete portfolio page, styles, and wishlist script
-├── backup.html             # Previous portfolio snapshot
+├── index.html              # Portfolio markup, SEO meta tags, and JSON-LD schema
+├── styles.css              # Light/dark theme variables, layout, responsive, and print styles
+├── script.js               # Navigation, theme toggle, course filters, gallery lightbox, and wishlist
+├── .nojekyll               # Disables Jekyll processing on GitHub Pages
 ├── Images/                 # WebP images used by the portfolio
 └── README.md               # Project documentation
 ```
@@ -42,18 +47,18 @@ Then visit <http://localhost:8000>.
 
 ## Deployment
 
-The repository is configured for GitHub Pages and is published from the `main` branch. Changes to `index.html` or the image assets can be committed and pushed to update the live site.
+The repository is configured for GitHub Pages and is published from the `main` branch (with `.nojekyll` enabled for direct static serving). Changes to `index.html`, `styles.css`, `script.js`, or image assets can be committed and pushed to update the live site.
 
 ## Updating the Portfolio
 
-1. Edit the relevant section in `index.html`.
+1. Edit markup in `index.html`, styling/print rules in `styles.css`, or interactive behavior in `script.js`.
 2. Add new image assets to `Images/` and use their relative paths in the HTML.
-3. Open the page locally to check the layout on desktop and mobile widths.
+3. Open the page locally to check light/dark mode, print preview (`Save CV`), and desktop/mobile layouts.
 4. Commit and push the changes to `main`.
 
 ## Updating the Wishlist
 
-The floating Wishlist button (`#wishlist-fab`) and modal (`#wishlist-modal`) are defined in `index.html`, and items are configured in the `WISHLIST_ITEMS` array inside the `<script>` block.
+The floating Wishlist button (`#wishlist-fab`) and modal (`#wishlist-modal`) are defined in `index.html`, and items are configured in the `WISHLIST_ITEMS` array inside `script.js`.
 
 Each item object supports:
 
