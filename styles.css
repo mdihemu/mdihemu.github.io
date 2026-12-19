@@ -1770,7 +1770,8 @@
   }
 
   /* ═══════════ PRINT / PDF EXPORT ═══════════ */
-  .print-contact-line {
+  .print-contact-line,
+  .print-profile-url {
     display: none;
   }
 
@@ -2002,14 +2003,23 @@
     .profile-link-label {
       font-size: 8.5pt !important;
       line-height: 1.25 !important;
-      font-weight: 500 !important;
+      font-weight: 600 !important;
       color: var(--teal-mid) !important;
     }
 
+    .print-profile-url {
+      display: inline !important;
+      font-size: 7.5pt !important;
+      line-height: 1.25 !important;
+      color: var(--muted) !important;
+    }
+
+    .print-profile-url::before {
+      content: "· ";
+    }
+
     .profile-link-icon {
-      width: 9pt !important;
-      height: 9pt !important;
-      color: var(--accent) !important;
+      display: none !important;
     }
 
     .interest-item {
