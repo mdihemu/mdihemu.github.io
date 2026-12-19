@@ -1778,23 +1778,23 @@
     :root,
     html[data-theme="dark"] {
       --navy:        #183C3A;
-      --heading:     #183C3A;
-      --teal:        #245D59;
-      --teal-mid:    #26766D;
-      --accent:      #D66B40;
-      --accent-soft: #FDF1E8;
-      --accent-mid:  #F5D4B4;
-      --emerald:     #1E7D5B;
-      --emerald-bg:  #E8F7F1;
-      --sky:         #3B82C4;
-      --sky-bg:      #EAF3FF;
-      --text:        #202E2C;
-      --muted:       #536561;
-      --subtle:      #81918C;
-      --border:      #DCE7E3;
+      --heading:     #111827;
+      --teal:        #1F4E4B;
+      --teal-mid:    #1F4E4B;
+      --accent:      #1F4E4B;
+      --accent-soft: #F3F4F6;
+      --accent-mid:  #D1D5DB;
+      --emerald:     #1F4E4B;
+      --emerald-bg:  #F3F4F6;
+      --sky:         #1F4E4B;
+      --sky-bg:      #F3F4F6;
+      --text:        #1F2937;
+      --muted:       #4B5563;
+      --subtle:      #6B7280;
+      --border:      #D1D5DB;
       --bg:          #FFFFFF;
-      --bg-2:        #F4F8F5;
-      --bg-3:        #E8F0EB;
+      --bg-2:        #F9FAFB;
+      --bg-3:        #F3F4F6;
     }
 
     nav,
@@ -1815,9 +1815,26 @@
 
     body {
       background: #FFFFFF !important;
-      color: #202E2C !important;
+      color: #1F2937 !important;
       font-size: 10.5pt;
       line-height: 1.45;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .badge-amber,
+    .badge-teal,
+    .badge-green,
+    .badge-gray,
+    .achieve-tag,
+    .pub-doi {
+      background: #F3F4F6 !important;
+      color: #1F2937 !important;
+      border-color: #D1D5DB !important;
+    }
+
+    .interest-dot {
+      background: #1F4E4B !important;
     }
 
     .hero {
